@@ -1,0 +1,8 @@
+<extentreports>
+    <configuration>
+        <theme>dark</theme>
+        <documentTitle>Ecommerce API Automation</documentTitle>
+        <reportName>Automation Execution Report</reportName>
+        <timelineEnabled>true</timelineEnabled>
+    </configuration>
+</extentreports>
