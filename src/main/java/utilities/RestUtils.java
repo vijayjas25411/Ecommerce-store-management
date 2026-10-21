@@ -12,6 +12,8 @@ import io.restassured.response.Response;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
@@ -19,6 +21,9 @@ public class RestUtils {
     public static ExtentReports extent = new ExtentReports();
     public static ExtentSparkReporter Sparkreport = new ExtentSparkReporter("index.html");
     public static Scenario scenario;
+
+    public static final Map<String, ExtentTest> REPORT_NODES =
+            new HashMap<>();
 
 
     // USER TESTS Managemen Test
@@ -532,7 +537,47 @@ public class RestUtils {
                 PerformanceTestingAPI.createNode(
                         "TC-030 | Response Size And Performance Validation");
 
+        registerReportNodes();
 
+    }
+
+    private static void registerReportNodes() {
+
+        REPORT_NODES.put("TC-001", GetUserTest);
+        REPORT_NODES.put("TC-002", GetSingleUserTest);
+        REPORT_NODES.put("TC-003", PostUserTest);
+        REPORT_NODES.put("TC-004", PutUserTest);
+        REPORT_NODES.put("TC-005", PatchUserTest);
+        REPORT_NODES.put("TC-006", DeleteUserTest);
+        REPORT_NODES.put("TC-007", GetProductTest);
+        REPORT_NODES.put("TC-008", GetCategoryProductTest);
+        REPORT_NODES.put("TC-009", PostProductTest);
+        REPORT_NODES.put("TC-010", PutProductTest);
+        REPORT_NODES.put("TC-011", PatchProductTest);
+        REPORT_NODES.put("TC-012", DeleteProductTest);
+        REPORT_NODES.put("TC-013", CreateCartTest);
+        REPORT_NODES.put("TC-014", GetAllCartTest);
+        REPORT_NODES.put("TC-015", GenerateTokenTest);
+        REPORT_NODES.put("TC-016", InvalidUsernameTest);
+        REPORT_NODES.put("TC-017", InvalidPasswordTest);
+        REPORT_NODES.put("TC-018", InvalidCredentialTest);
+        REPORT_NODES.put("TC-019", GetAllUsersJsonTest);
+        REPORT_NODES.put("TC-020", GetSingleUserJsonTest);
+        REPORT_NODES.put("TC-021", GetPostsByUserTest);
+        REPORT_NODES.put("TC-022", CreatePostTest);
+        REPORT_NODES.put("TC-023", GetCommentsTest);
+        REPORT_NODES.put("TC-024", PaginationTest);
+        REPORT_NODES.put("TC-025", InvalidUserTest);
+        REPORT_NODES.put("TC-026", InvalidEndpointTest);
+        REPORT_NODES.put("TC-027", InvalidPayloadTest);
+        REPORT_NODES.put("TC-028", UsersResponseTimeTest);
+        REPORT_NODES.put("TC-029", PostsResponseTimeTest);
+        REPORT_NODES.put("TC-030", ResponseSizeValidationTest);
+    }
+
+    public static ExtentTest getReportNode(String testCaseId) {
+
+        return REPORT_NODES.get(testCaseId);
     }
 
     public static void report() throws InterruptedException {

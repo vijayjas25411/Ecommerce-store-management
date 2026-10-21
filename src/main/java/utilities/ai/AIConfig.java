@@ -92,6 +92,6 @@ public class AIConfig {
             return fromFile.trim();
         }
 
-        return "llama-3.3-70b-versatile";
+        return "openai/gpt-oss-20b";
     }
 }

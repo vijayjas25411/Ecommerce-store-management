@@ -3,9 +3,13 @@ package utilities.ai;
 import io.restassured.response.Response;
 
 import utilities.ExecutionResult;
+import utilities.RestUtils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 
 public class AIAnalyzer {
 
@@ -109,6 +113,10 @@ public class AIAnalyzer {
                         .build();
 
         AIAnalysisCsvGenerator.append(result);
+
+        logToExtentReport(
+                result,
+                AI_STATUS_ANALYZED);
 
         System.out.println(
                 "AI analysis recorded for "
@@ -259,11 +267,62 @@ public class AIAnalyzer {
 
         AIAnalysisCsvGenerator.append(result);
 
+        logToExtentReport(
+                result,
+                AI_STATUS_UNAVAILABLE);
+
         System.out.println(
                 "AI analysis skipped for "
                         + result.getTestCaseId()
                         + " : "
                         + note);
+    }
+
+    private static void logToExtentReport(
+            AIAnalysisResult result,
+            String aiStatus) {
+
+        try {
+
+            ExtentTest node =
+                    RestUtils.getReportNode(
+                            result.getTestCaseId());
+
+            if (node == null) {
+                return;
+            }
+
+            node.info("AI Failure Analysis ("
+                    + aiStatus
+                    + ") : "
+                    + result.getAiModel());
+
+            if (AI_STATUS_ANALYZED.equals(aiStatus)) {
+
+                node.info("AI Failure Reason : "
+                        + result.getFailureReason());
+
+                node.info("AI Root Cause : "
+                        + result.getRootCause());
+
+                node.info("AI Failure Category : "
+                        + result.getFailureCategory());
+
+                node.info("AI Suggested Debug Steps : "
+                        + result.getSuggestedDebugSteps());
+
+            } else {
+
+                node.info("AI Suggested Debug Steps : "
+                        + result.getSuggestedDebugSteps());
+            }
+
+        } catch (Throwable e) {
+
+            System.out.println(
+                    "AI analysis Extent logging failed : "
+                            + e.getMessage());
+        }
     }
 
     private static String timestamp() {
