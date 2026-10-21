@@ -13,7 +13,6 @@ import org.junit.runner.JUnitCore;
 import org.junit.runner.Result;
 import org.junit.runner.RunWith;
 import org.junit.runner.notification.Failure;
-import org.testng.ITestResult;
 import utilities.RestUtils;
 
 import static utilities.RestUtils.*;
@@ -60,24 +59,6 @@ public class TestRunner {
     public static void scenario(String stepName) {
 
         logger = features.createNode(stepName);
-    }
-
-    public void onTestStart(ITestResult result) {
-
-        // Optional
-    }
-
-    public void onTestSuccess(ITestResult result) {
-
-        GetUserTest.log(
-                Status.PASS,
-                "Test Passed");
-    }
-
-    public void onTestFailure(ITestResult result) {
-
-        GetUserTest.fail(
-                result.getThrowable());
     }
 
     public static void executeTests() {

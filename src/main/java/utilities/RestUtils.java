@@ -416,27 +416,27 @@ public class RestUtils {
 
         GetAllUsersJsonTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-016 | GET All Users");
+                        "TC-019 | GET All Users");
 
         GetSingleUserJsonTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-017 | GET Single User");
+                        "TC-020 | GET Single User");
 
         GetPostsByUserTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-018 | GET Posts By User");
+                        "TC-021 | GET Posts By User");
 
         CreatePostTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-019 | POST New Post");
+                        "TC-022 | POST New Post");
 
         GetCommentsTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-020 | GET Comments By Post Id");
+                        "TC-023 | GET Comments By Post Id");
 
         PaginationTest =
                 JSONPlaceHolderAPI.createNode(
-                        "TC-021 | Pagination Test");
+                        "TC-024 | Pagination Test");
 
         ErrorHandlingAPI =
                 extent.createTest(
