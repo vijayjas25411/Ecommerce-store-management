@@ -10,6 +10,9 @@ import io.restassured.response.Response;
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 public class CartManagementAPIStepDef {
 
     private final ObjectMapper mapper =
@@ -41,75 +44,84 @@ public class CartManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
+            assertTrue(
+                    "POST Create Cart must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 200
+                            || response.getStatusCode() == 201);
+
+            // Deserialization
+
+            CreateCartResponsePayloads cartResponse =
+                    response.getBody()
+                            .as(CreateCartResponsePayloads.class);
+
+            assertTrue(
+                    "Created cart id must be a positive value but was "
+                            + cartResponse.getId(),
+                    cartResponse.getId() > 0);
+
             System.out.println(
                     "CREATE CART Status : "
                             + response.getStatusCode());
 
-            if (response.getStatusCode() == 200
-                    || response.getStatusCode() == 201) {
+            RestUtils.CreateCartTest.log(
+                    Status.PASS,
+                    "Create Cart Successful");
 
-                // Deserialization
+            RestUtils.CreateCartTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                CreateCartResponsePayloads cartResponse =
-                        response.getBody()
-                                .as(CreateCartResponsePayloads.class);
+            RestUtils.CreateCartTest.info(
+                    "User Id : "
+                            + cartResponse.getUserId());
 
-                RestUtils.CreateCartTest.log(
-                        Status.PASS,
-                        "Create Cart Successful");
+            RestUtils.CreateCartTest.info(
+                    "Cart Id : "
+                            + cartResponse.getId());
 
-                RestUtils.CreateCartTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            RestUtils.CreateCartTest.info(
+                    "Date : "
+                            + cartResponse.getDate());
 
-                RestUtils.CreateCartTest.info(
-                        "User Id : "
-                                + cartResponse.getUserId());
+            RestUtils.CreateCartTest.info(
+                    "Product Id : "
+                            + cartResponse.getProducts()
+                            .get(0)
+                            .getProductId());
 
-                RestUtils.CreateCartTest.info(
-                        "Cart Id : "
-                                + cartResponse.getId());
+            RestUtils.CreateCartTest.info(
+                    "Quantity : "
+                            + cartResponse.getProducts()
+                            .get(0)
+                            .getQuantity());
 
-                RestUtils.CreateCartTest.info(
-                        "Date : "
-                                + cartResponse.getDate());
+            RestUtils.CreateCartTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.CreateCartTest.info(
-                        "Product Id : "
-                                + cartResponse.getProducts()
-                                .get(0)
-                                .getProductId());
+            RestUtils.CreateCartTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.CreateCartTest.info(
-                        "Quantity : "
-                                + cartResponse.getProducts()
-                                .get(0)
-                                .getQuantity());
+            RestUtils.CreateCartTest.info(
+                    "Request Body : "
+                            + requestBody);
 
-                RestUtils.CreateCartTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.CreateCartTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.CreateCartTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+        } catch (AssertionError e) {
 
-                RestUtils.CreateCartTest.info(
-                        "Request Body : "
-                                + requestBody);
+            RestUtils.CreateCartTest.log(
+                    Status.FAIL,
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.CreateCartTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
-
-            } else {
-
-                RestUtils.CreateCartTest.log(
-                        Status.FAIL,
-                        "Create Cart Failed : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
@@ -117,94 +129,107 @@ public class CartManagementAPIStepDef {
                     Status.FAIL,
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
-        @And("TestCase {int}: Get all carts using GET endpoint {string}")
-        public void test_case_get_all_carts_using_get_endpoint(
-                Integer testCase,
-                String endpoint) {
+    @And("TestCase {int}: Get all carts using GET endpoint {string}")
+    public void test_case_get_all_carts_using_get_endpoint(
+            Integer testCase,
+            String endpoint) {
 
-            try {
+        try {
 
-                Response response =
-                        RestUtils.getALL(endpoint);
+            Response response =
+                    RestUtils.getALL(endpoint);
 
-                System.out.println(
-                        "GET ALL CARTS Status : "
-                                + response.getStatusCode());
+            assertEquals(
+                    "GET All Carts must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                if (response.getStatusCode() == 200) {
+            CreateCartResponsePayloads[] carts =
+                    response.getBody()
+                            .as(
+                                    CreateCartResponsePayloads[].class);
 
-                    CreateCartResponsePayloads[] carts =
-                            response.getBody()
-                                    .as(
-                                            CreateCartResponsePayloads[].class);
+            assertTrue(
+                    "GET All Carts must return at least one cart but returned "
+                            + carts.length,
+                    carts.length > 0);
 
-                    RestUtils.GetAllCartTest.log(
-                            Status.PASS,
-                            "GET All Carts Successful");
+            System.out.println(
+                    "GET ALL CARTS Status : "
+                            + response.getStatusCode());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Endpoint : "
-                                    + endpoint);
+            RestUtils.GetAllCartTest.log(
+                    Status.PASS,
+                    "GET All Carts Successful");
 
-                    RestUtils.GetAllCartTest.info(
-                            "Total Carts : "
-                                    + carts.length);
+            RestUtils.GetAllCartTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                    RestUtils.GetAllCartTest.info(
-                            "Cart Id : "
-                                    + carts[0].getId());
+            RestUtils.GetAllCartTest.info(
+                    "Total Carts : "
+                            + carts.length);
 
-                    RestUtils.GetAllCartTest.info(
-                            "User Id : "
-                                    + carts[0].getUserId());
+            RestUtils.GetAllCartTest.info(
+                    "Cart Id : "
+                            + carts[0].getId());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Date : "
-                                    + carts[0].getDate());
+            RestUtils.GetAllCartTest.info(
+                    "User Id : "
+                            + carts[0].getUserId());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Product Id : "
-                                    + carts[0]
-                                    .getProducts()
-                                    .get(0)
-                                    .getProductId());
+            RestUtils.GetAllCartTest.info(
+                    "Date : "
+                            + carts[0].getDate());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Quantity : "
-                                    + carts[0]
-                                    .getProducts()
-                                    .get(0)
-                                    .getQuantity());
+            RestUtils.GetAllCartTest.info(
+                    "Product Id : "
+                            + carts[0]
+                            .getProducts()
+                            .get(0)
+                            .getProductId());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Status Code : "
-                                    + response.getStatusCode());
+            RestUtils.GetAllCartTest.info(
+                    "Quantity : "
+                            + carts[0]
+                            .getProducts()
+                            .get(0)
+                            .getQuantity());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Response Time : "
-                                    + response.time()
-                                    + " ms");
+            RestUtils.GetAllCartTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                    RestUtils.GetAllCartTest.info(
-                            "Response Body : "
-                                    + response.asPrettyString());
+            RestUtils.GetAllCartTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                } else {
+            RestUtils.GetAllCartTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                    RestUtils.GetAllCartTest.fail(
-                            "GET All Carts Failed : "
-                                    + response.getStatusCode());
-                }
+        } catch (AssertionError e) {
 
-            } catch (Exception e) {
+            RestUtils.GetAllCartTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.GetAllCartTest.fail(
-                        "Error : "
-                                + e.toString());
-            }
+            throw e;
+
+        } catch (Exception e) {
+
+            RestUtils.GetAllCartTest.fail(
+                    "Error : "
+                            + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
-
+}

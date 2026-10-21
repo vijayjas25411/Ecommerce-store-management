@@ -7,6 +7,9 @@ import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 import utilities.RestUtils;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 public class ProductManagementAPIStepDef {
 
 
@@ -20,71 +23,71 @@ public class ProductManagementAPIStepDef {
             Response response =
                     RestUtils.getALL(endpoint);
 
+            assertEquals(
+                    "GET All Products must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
+
+            Root[] products =
+                    response.getBody()
+                            .as(Root[].class);
+
+            assertTrue(
+                    "GET All Products must return at least one product but returned "
+                            + products.length,
+                    products.length > 0);
+
             System.out.println(
                     "GET ALL PRODUCTS Status : "
                             + response.getStatusCode());
 
-            if (response.getStatusCode() == 200) {
+            RestUtils.GetProductTest.log(
+                    Status.PASS,
+                    "GET All Products Successful");
 
-                Root[] products =
-                        response.getBody()
-                                .as(Root[].class);
+            RestUtils.GetProductTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GetProductTest.log(
-                        Status.PASS,
-                        "GET All Products Successful");
+            RestUtils.GetProductTest.info(
+                    "Title : "
+                            + products[0].getTitle());
 
-                RestUtils.GetProductTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GetProductTest.info(
+                    "Price : "
+                            + products[0].getPrice());
 
-                RestUtils.GetProductTest.info(
-                        "Title : "
-                                + products[0].getTitle());
+            RestUtils.GetProductTest.info(
+                    "Category : "
+                            + products[0].getCategory());
 
-                RestUtils.GetProductTest.info(
-                        "Price : "
-                                + products[0].getPrice());
+            RestUtils.GetProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.GetProductTest.info(
-                        "Category : "
-                                + products[0].getCategory());
+            RestUtils.GetProductTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.GetProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetProductTest.info(
+                    "Image URL : "
+                            + products[0].getImage());
 
-                RestUtils.GetProductTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetProductTest.info(
+                    "Total Products Returned : "
+                            + products.length);
 
-                RestUtils.GetProductTest.info(
-                        "Image URL : "
-                                + products[0].getImage());
+            RestUtils.GetProductTest.pass(
+                    "Product Count Validation Passed");
 
-                RestUtils.GetProductTest.info(
-                        "Total Products Returned : "
-                                + products.length);
+        } catch (AssertionError e) {
 
-                // Validation
+            RestUtils.GetProductTest.log(
+                    Status.FAIL,
+                    "Validation Failed : " + e.getMessage());
 
-                if (products.length > 0) {
-
-                    RestUtils.GetProductTest.pass(
-                            "Product Count Validation Passed");
-                } else {
-
-                    RestUtils.GetProductTest.fail(
-                            "No Products Returned");
-                }
-
-            } else {
-
-                RestUtils.GetProductTest.log(
-                        Status.FAIL,
-                        "GET All Products Failed : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
@@ -92,6 +95,8 @@ public class ProductManagementAPIStepDef {
                     Status.FAIL,
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -105,92 +110,93 @@ public class ProductManagementAPIStepDef {
             Response response =
                     RestUtils.getALL(endpoint);
 
+            assertEquals(
+                    "GET Products By Category must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
+
+            Root[] products =
+                    response.getBody()
+                            .as(Root[].class);
+
+            assertTrue(
+                    "GET Products By Category must return at least one product but returned "
+                            + products.length,
+                    products.length > 0);
+
             System.out.println(
                     "GET PRODUCTS BY CATEGORY Status : "
                             + response.getStatusCode());
 
-            if (response.getStatusCode() == 200) {
+            System.out.println(
+                    "Title : "
+                            + products[0].getTitle());
 
-                Root[] products =
-                        response.getBody()
-                                .as(Root[].class);
+            System.out.println(
+                    "Price : "
+                            + products[0].getPrice());
 
-                System.out.println(
-                        "Title : "
-                                + products[0].getTitle());
+            System.out.println(
+                    "Category : "
+                            + products[0].getCategory());
 
-                System.out.println(
-                        "Price : "
-                                + products[0].getPrice());
+            System.out.println(
+                    "Image URL : "
+                            + products[0].getImage());
 
-                System.out.println(
-                        "Category : "
-                                + products[0].getCategory());
+            RestUtils.GetCategoryProductTest.log(
+                    Status.PASS,
+                    "GET Products By Category Successful");
 
-                System.out.println(
-                        "Image URL : "
-                                + products[0].getImage());
+            RestUtils.GetCategoryProductTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GetCategoryProductTest.log(
-                        Status.PASS,
-                        "GET Products By Category Successful");
+            RestUtils.GetCategoryProductTest.info(
+                    "Title : "
+                            + products[0].getTitle());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GetCategoryProductTest.info(
+                    "Price : "
+                            + products[0].getPrice());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Title : "
-                                + products[0].getTitle());
+            RestUtils.GetCategoryProductTest.info(
+                    "Category : "
+                            + products[0].getCategory());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Price : "
-                                + products[0].getPrice());
+            RestUtils.GetCategoryProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Category : "
-                                + products[0].getCategory());
+            RestUtils.GetCategoryProductTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetCategoryProductTest.info(
+                    "Image URL : "
+                            + products[0].getImage());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetCategoryProductTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Image URL : "
-                                + products[0].getImage());
+            assertTrue(
+                    "Expected Category : jewelery but got : "
+                            + products[0].getCategory(),
+                    "jewelery".equalsIgnoreCase(
+                            products[0].getCategory()));
 
-                RestUtils.GetCategoryProductTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.GetCategoryProductTest.pass(
+                    "Category Validation Passed");
 
-                // Validation
+        } catch (AssertionError e) {
 
-                if ("jewelery".equalsIgnoreCase(
-                        products[0].getCategory())) {
+            RestUtils.GetCategoryProductTest.log(
+                    Status.FAIL,
+                    "Validation Failed : " + e.getMessage());
 
-                    RestUtils.GetCategoryProductTest.pass(
-                            "Category Validation Passed");
-                } else {
-
-                    RestUtils.GetCategoryProductTest.fail(
-                            "Expected Category : jewelery");
-
-                    RestUtils.GetCategoryProductTest.fail(
-                            "Actual Category : "
-                                    + products[0].getCategory());
-                }
-
-            } else {
-
-                RestUtils.GetCategoryProductTest.log(
-                        Status.FAIL,
-                        "GET Products By Category Failed : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
@@ -198,6 +204,8 @@ public class ProductManagementAPIStepDef {
                     Status.FAIL,
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -223,53 +231,58 @@ public class ProductManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 200
-                    || response.getStatusCode() == 201) {
+            assertTrue(
+                    "POST Create Product must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 200
+                            || response.getStatusCode() == 201);
 
-                Root product =
-                        response.getBody()
-                                .as(Root.class);
+            Root product =
+                    response.getBody()
+                            .as(Root.class);
 
-                RestUtils.PostProductTest.pass(
-                        "Create Product Successful");
+            RestUtils.PostProductTest.pass(
+                    "Create Product Successful");
 
-                RestUtils.PostProductTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.PostProductTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.PostProductTest.info(
-                        "Title : " + product.getTitle());
+            RestUtils.PostProductTest.info(
+                    "Title : " + product.getTitle());
 
-                RestUtils.PostProductTest.info(
-                        "Price : " + product.getPrice());
+            RestUtils.PostProductTest.info(
+                    "Price : " + product.getPrice());
 
-                RestUtils.PostProductTest.info(
-                        "Category : "
-                                + product.getCategory());
+            RestUtils.PostProductTest.info(
+                    "Category : "
+                            + product.getCategory());
 
-                RestUtils.PostProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PostProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PostProductTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PostProductTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.PostProductTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PostProductTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PostProductTest.fail(
-                        "Create Product Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PostProductTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PostProductTest.fail(
                     "Error : " + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -293,50 +306,56 @@ public class ProductManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "PUT Update Product must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                Root product =
-                        response.getBody()
-                                .as(Root.class);
+            Root product =
+                    response.getBody()
+                            .as(Root.class);
 
-                RestUtils.PutProductTest.pass(
-                        "Update Product Successful");
+            RestUtils.PutProductTest.pass(
+                    "Update Product Successful");
 
-                RestUtils.PutProductTest.info(
-                        "Updated Title : "
-                                + product.getTitle());
+            RestUtils.PutProductTest.info(
+                    "Updated Title : "
+                            + product.getTitle());
 
-                RestUtils.PutProductTest.info(
-                        "Updated Price : "
-                                + product.getPrice());
+            RestUtils.PutProductTest.info(
+                    "Updated Price : "
+                            + product.getPrice());
 
-                RestUtils.PutProductTest.info(
-                        "Category : "
-                                + product.getCategory());
+            RestUtils.PutProductTest.info(
+                    "Category : "
+                            + product.getCategory());
 
-                RestUtils.PutProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PutProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PutProductTest.info(
-                        "Response Time : "
-                                + response.time() + " ms");
+            RestUtils.PutProductTest.info(
+                    "Response Time : "
+                            + response.time() + " ms");
 
-                RestUtils.PutProductTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PutProductTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PutProductTest.fail(
-                        "Update Product Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PutProductTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PutProductTest.fail(
                     "Error : " + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -358,43 +377,49 @@ public class ProductManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "PATCH Product must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                Root product =
-                        response.getBody()
-                                .as(Root.class);
+            Root product =
+                    response.getBody()
+                            .as(Root.class);
 
-                RestUtils.PatchProductTest.pass(
-                        "Patch Product Successful");
+            RestUtils.PatchProductTest.pass(
+                    "Patch Product Successful");
 
-                RestUtils.PatchProductTest.info(
-                        "Patched Price : "
-                                + product.getPrice());
+            RestUtils.PatchProductTest.info(
+                    "Patched Price : "
+                            + product.getPrice());
 
-                RestUtils.PatchProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PatchProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PatchProductTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PatchProductTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.PatchProductTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PatchProductTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PatchProductTest.fail(
-                        "Patch Product Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PatchProductTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PatchProductTest.fail(
                     "Error : " + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -408,39 +433,45 @@ public class ProductManagementAPIStepDef {
             Response response =
                     RestUtils.deleteUser(endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "DELETE Product must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.DeleteProductTest.pass(
-                        "Delete Product Successful");
+            RestUtils.DeleteProductTest.pass(
+                    "Delete Product Successful");
 
-                RestUtils.DeleteProductTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            RestUtils.DeleteProductTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.DeleteProductTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.DeleteProductTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.DeleteProductTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.DeleteProductTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.DeleteProductTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.DeleteProductTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.DeleteProductTest.fail(
-                        "Delete Product Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.DeleteProductTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.DeleteProductTest.fail(
                     "Error : " + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 

@@ -11,7 +11,12 @@ import utilities.RestUtils;
 
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 public class PerformanceTestingAPIStepDef {
+
+    private static final long MAX_RESPONSE_TIME_MS = 1000;
 
     @Given("TestCase {int}: Verify users API response time using endpoint {string}")
     public void test_case_verify_users_api_response_time_using_endpoint(
@@ -44,54 +49,68 @@ public class PerformanceTestingAPIStepDef {
                     "Total Users : "
                             + users.size());
 
-            if (response.getStatusCode() == 200
-                    && responseTime < 1000) {
+            assertEquals(
+                    "Users API must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.UsersResponseTimeTest.pass(
-                        "Users API Performance Validation Successful");
+            assertTrue(
+                    "Users API response time must be under "
+                            + MAX_RESPONSE_TIME_MS
+                            + " ms but was "
+                            + responseTime
+                            + " ms",
+                    responseTime < MAX_RESPONSE_TIME_MS);
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            assertTrue(
+                    "Users API must return users but returned "
+                            + users.size(),
+                    !users.isEmpty());
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Expected Status Code : 200");
+            RestUtils.UsersResponseTimeTest.pass(
+                    "Users API Performance Validation Successful");
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
+            RestUtils.UsersResponseTimeTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
+            RestUtils.UsersResponseTimeTest.info(
+                    "Expected Status Code : 200");
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Total Users : "
-                                + users.size());
+            RestUtils.UsersResponseTimeTest.info(
+                    "Actual Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "First User Name : "
-                                + users.get(0).getName());
+            RestUtils.UsersResponseTimeTest.info(
+                    "Response Time : "
+                            + responseTime
+                            + " ms");
 
-                RestUtils.UsersResponseTimeTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.UsersResponseTimeTest.info(
+                    "Total Users : "
+                            + users.size());
 
-            } else {
+            RestUtils.UsersResponseTimeTest.info(
+                    "Expected Response Time Limit : "
+                            + MAX_RESPONSE_TIME_MS
+                            + " ms");
 
-                RestUtils.UsersResponseTimeTest.fail(
-                        "Performance Validation Failed");
+            RestUtils.UsersResponseTimeTest.info(
+                    "First User Name : "
+                            + users.get(0).getName());
 
-                RestUtils.UsersResponseTimeTest.fail(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.UsersResponseTimeTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.UsersResponseTimeTest.fail(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.UsersResponseTimeTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
@@ -99,8 +118,7 @@ public class PerformanceTestingAPIStepDef {
                     "Error : "
                             + e.toString());
 
-            System.out.println(
-                    e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
@@ -135,58 +153,72 @@ public class PerformanceTestingAPIStepDef {
                     "Total Posts : "
                             + posts.size());
 
-            if (response.getStatusCode() == 200
-                    && responseTime < 1000) {
+            assertEquals(
+                    "Posts API must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.PostsResponseTimeTest.pass(
-                        "Posts API Performance Validation Successful");
+            assertTrue(
+                    "Posts API response time must be under "
+                            + MAX_RESPONSE_TIME_MS
+                            + " ms but was "
+                            + responseTime
+                            + " ms",
+                    responseTime < MAX_RESPONSE_TIME_MS);
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            assertTrue(
+                    "Posts API must return posts but returned "
+                            + posts.size(),
+                    !posts.isEmpty());
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Expected Status Code : 200");
+            RestUtils.PostsResponseTimeTest.pass(
+                    "Posts API Performance Validation Successful");
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
+            RestUtils.PostsResponseTimeTest.info(
+                    "Expected Status Code : 200");
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Total Posts : "
-                                + posts.size());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Actual Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "First Post Id : "
-                                + posts.get(0).getId());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Response Time : "
+                            + responseTime
+                            + " ms");
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "First Post Title : "
-                                + posts.get(0).getTitle());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Total Posts : "
+                            + posts.size());
 
-                RestUtils.PostsResponseTimeTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Expected Response Time Limit : "
+                            + MAX_RESPONSE_TIME_MS
+                            + " ms");
 
-            } else {
+            RestUtils.PostsResponseTimeTest.info(
+                    "First Post Id : "
+                            + posts.get(0).getId());
 
-                RestUtils.PostsResponseTimeTest.fail(
-                        "Performance Validation Failed");
+            RestUtils.PostsResponseTimeTest.info(
+                    "First Post Title : "
+                            + posts.get(0).getTitle());
 
-                RestUtils.PostsResponseTimeTest.fail(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PostsResponseTimeTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.PostsResponseTimeTest.fail(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.PostsResponseTimeTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
@@ -194,8 +226,7 @@ public class PerformanceTestingAPIStepDef {
                     "Error : "
                             + e.toString());
 
-            System.out.println(
-                    e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
@@ -203,6 +234,8 @@ public class PerformanceTestingAPIStepDef {
     public void test_case_verify_posts_api_response_size_and_response_time_using_endpoint(
             Integer testCase,
             String endpoint) {
+
+        long MIN_RESPONSE_SIZE_BYTES = 1000;
 
         try {
 
@@ -236,65 +269,71 @@ public class PerformanceTestingAPIStepDef {
                             + responseSize
                             + " bytes");
 
-            if (response.getStatusCode() == 200
-                    && responseTime < 1000
-                    && responseSize > 1000) {
+            assertEquals(
+                    "Posts API must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.ResponseSizeValidationTest.pass(
-                        "Response Size Validation Successful");
+            assertTrue(
+                    "Posts API response time must be under "
+                            + MAX_RESPONSE_TIME_MS
+                            + " ms but was "
+                            + responseTime
+                            + " ms",
+                    responseTime < MAX_RESPONSE_TIME_MS);
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            assertTrue(
+                    "Posts API response size must be greater than "
+                            + MIN_RESPONSE_SIZE_BYTES
+                            + " bytes but was "
+                            + responseSize
+                            + " bytes",
+                    responseSize > MIN_RESPONSE_SIZE_BYTES);
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Expected Status Code : 200");
+            RestUtils.ResponseSizeValidationTest.pass(
+                    "Response Size Validation Successful");
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Expected Status Code : 200");
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Response Size : "
-                                + responseSize
-                                + " bytes");
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Actual Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Total Posts : "
-                                + posts.size());
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Response Time : "
+                            + responseTime
+                            + " ms");
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "First Post Title : "
-                                + posts.get(0).getTitle());
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Response Size : "
+                            + responseSize
+                            + " bytes");
 
-                RestUtils.ResponseSizeValidationTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Total Posts : "
+                            + posts.size());
 
-            } else {
+            RestUtils.ResponseSizeValidationTest.info(
+                    "First Post Title : "
+                            + posts.get(0).getTitle());
 
-                RestUtils.ResponseSizeValidationTest.fail(
-                        "Performance Validation Failed");
+            RestUtils.ResponseSizeValidationTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.ResponseSizeValidationTest.fail(
-                        "Status Code : "
-                                + response.getStatusCode());
+        } catch (AssertionError e) {
 
-                RestUtils.ResponseSizeValidationTest.fail(
-                        "Response Time : "
-                                + responseTime
-                                + " ms");
+            RestUtils.ResponseSizeValidationTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.ResponseSizeValidationTest.fail(
-                        "Response Size : "
-                                + responseSize
-                                + " bytes");
-            }
+            throw e;
 
         } catch (Exception e) {
 
@@ -302,8 +341,7 @@ public class PerformanceTestingAPIStepDef {
                     "Error : "
                             + e.toString());
 
-            System.out.println(
-                    e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 }

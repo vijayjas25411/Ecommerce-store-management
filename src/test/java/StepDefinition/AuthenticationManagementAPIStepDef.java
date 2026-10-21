@@ -11,6 +11,9 @@ import io.restassured.response.Response;
 
 import utilities.RestUtils;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 public class AuthenticationManagementAPIStepDef {
 
     private final ObjectMapper mapper =
@@ -37,47 +40,57 @@ public class AuthenticationManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 200
-                    || response.getStatusCode() == 201) {
+            assertTrue(
+                    "POST /auth/login must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 200
+                            || response.getStatusCode() == 201);
 
-                ResponseTokenGenerate tokenResponse =
-                        response.getBody()
-                                .as(ResponseTokenGenerate.class);
+            ResponseTokenGenerate tokenResponse =
+                    response.getBody()
+                            .as(ResponseTokenGenerate.class);
 
-                RestUtils.GenerateTokenTest.pass(
-                        "Authentication Successful");
+            assertTrue(
+                    "A non-empty authentication token must be returned",
+                    tokenResponse.getToken() != null
+                            && !tokenResponse.getToken().trim().isEmpty());
 
-                RestUtils.GenerateTokenTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GenerateTokenTest.pass(
+                    "Authentication Successful");
 
-                RestUtils.GenerateTokenTest.info(
-                        "Token : "
-                                + tokenResponse.getToken());
+            RestUtils.GenerateTokenTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GenerateTokenTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GenerateTokenTest.info(
+                    "Token : "
+                            + tokenResponse.getToken());
 
-                RestUtils.GenerateTokenTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GenerateTokenTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.GenerateTokenTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.GenerateTokenTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-            } else {
+            RestUtils.GenerateTokenTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.GenerateTokenTest.fail(
-                        "Authentication Failed : "
-                                + response.getStatusCode());
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.GenerateTokenTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GenerateTokenTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -102,35 +115,41 @@ public class AuthenticationManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 401) {
+            assertEquals(
+                    "Invalid username login must return HTTP 401 but got "
+                            + response.getStatusCode(),
+                    401,
+                    response.getStatusCode());
 
-                RestUtils.InvalidUsernameTest.pass(
-                        "Invalid Username Validation Successful");
+            RestUtils.InvalidUsernameTest.pass(
+                    "Invalid Username Validation Successful");
 
-                RestUtils.InvalidUsernameTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidUsernameTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidUsernameTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidUsernameTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidUsernameTest.info(
-                        "Response Body : "
-                                + response.asString());
+            RestUtils.InvalidUsernameTest.info(
+                    "Response Body : "
+                            + response.asString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidUsernameTest.fail(
-                        "Expected 401 But Got : "
-                                + response.getStatusCode());
-            }
+            RestUtils.InvalidUsernameTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidUsernameTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -155,35 +174,41 @@ public class AuthenticationManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 401) {
+            assertEquals(
+                    "Invalid password login must return HTTP 401 but got "
+                            + response.getStatusCode(),
+                    401,
+                    response.getStatusCode());
 
-                RestUtils.InvalidPasswordTest.pass(
-                        "Invalid Password Validation Successful");
+            RestUtils.InvalidPasswordTest.pass(
+                    "Invalid Password Validation Successful");
 
-                RestUtils.InvalidPasswordTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidPasswordTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidPasswordTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidPasswordTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidPasswordTest.info(
-                        "Response Body : "
-                                + response.asString());
+            RestUtils.InvalidPasswordTest.info(
+                    "Response Body : "
+                            + response.asString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidPasswordTest.fail(
-                        "Expected 401 But Got : "
-                                + response.getStatusCode());
-            }
+            RestUtils.InvalidPasswordTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidPasswordTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -208,35 +233,41 @@ public class AuthenticationManagementAPIStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 401) {
+            assertEquals(
+                    "Invalid credentials login must return HTTP 401 but got "
+                            + response.getStatusCode(),
+                    401,
+                    response.getStatusCode());
 
-                RestUtils.InvalidCredentialTest.pass(
-                        "Invalid Credentials Validation Successful");
+            RestUtils.InvalidCredentialTest.pass(
+                    "Invalid Credentials Validation Successful");
 
-                RestUtils.InvalidCredentialTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidCredentialTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidCredentialTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidCredentialTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidCredentialTest.info(
-                        "Response Body : "
-                                + response.asString());
+            RestUtils.InvalidCredentialTest.info(
+                    "Response Body : "
+                            + response.asString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidCredentialTest.fail(
-                        "Expected 401 But Got : "
-                                + response.getStatusCode());
-            }
+            RestUtils.InvalidCredentialTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidCredentialTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 }

@@ -6,7 +6,6 @@ import PojoClasses.UserManagementAPI.Response.PatchUpdateUser.PatchUpdateUser;
 import PojoClasses.UserManagementAPI.Response.PostCreateUser.PostCreateUser;
 import PojoClasses.UserManagementAPI.Response.PutUpdateUser.PutUpdateUser;
 
-import com.aventstack.extentreports.Status;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import io.cucumber.java.en.And;
@@ -14,11 +13,11 @@ import io.cucumber.java.en.Given;
 
 import io.restassured.response.Response;
 
-
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
 
-import static io.restassured.RestAssured.given;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class UserManagementAPITestingStepDef {
 
@@ -36,70 +35,78 @@ public class UserManagementAPITestingStepDef {
             Response response =
                     RestUtils.getALL(endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET All Users must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetAllUsers[] users =
-                        response.getBody()
-                                .as(GetAllUsers[].class);
+            GetAllUsers[] users =
+                    response.getBody()
+                            .as(GetAllUsers[].class);
 
-                RestUtils.GetUserTest.pass(
-                        "GET All Users Successful");
+            assertTrue(
+                    "GET All Users must return at least one user but returned "
+                            + users.length,
+                    users.length > 0);
 
-                RestUtils.GetUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GetUserTest.pass(
+                    "GET All Users Successful");
 
-                RestUtils.GetUserTest.info(
-                        "First Name : "
-                                + users[0]
-                                .getName()
-                                .getFirstname());
+            RestUtils.GetUserTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GetUserTest.info(
-                        "Last Name : "
-                                + users[0]
-                                .getName()
-                                .getLastname());
+            RestUtils.GetUserTest.info(
+                    "First Name : "
+                            + users[0]
+                            .getName()
+                            .getFirstname());
 
-                RestUtils.GetUserTest.info(
-                        "Email : "
-                                + users[0]
-                                .getEmail());
+            RestUtils.GetUserTest.info(
+                    "Last Name : "
+                            + users[0]
+                            .getName()
+                            .getLastname());
 
-                RestUtils.GetUserTest.info(
-                        "Username : "
-                                + users[0]
-                                .getUsername());
+            RestUtils.GetUserTest.info(
+                    "Email : "
+                            + users[0]
+                            .getEmail());
 
-                RestUtils.GetUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetUserTest.info(
+                    "Username : "
+                            + users[0]
+                            .getUsername());
 
-                RestUtils.GetUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.GetUserTest.info(
-                        "Total Users Returned : "
-                                + users.length);
+            RestUtils.GetUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                if (users.length > 0) {
+            RestUtils.GetUserTest.info(
+                    "Total Users Returned : "
+                            + users.length);
 
-                    RestUtils.GetUserTest.pass(
-                            "User Count Validation Passed");
-                }
+            RestUtils.GetUserTest.pass(
+                    "User Count Validation Passed");
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.GetUserTest.fail(
-                        "GET All Users Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.GetUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -113,55 +120,65 @@ public class UserManagementAPITestingStepDef {
             Response response =
                     RestUtils.getSingleUser(endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET Single User must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetSingleUser user =
-                        response.getBody()
-                                .as(GetSingleUser.class);
+            GetSingleUser user =
+                    response.getBody()
+                            .as(GetSingleUser.class);
 
-                RestUtils.GetSingleUserTest.pass(
-                        "GET Single User Successful");
+            assertTrue(
+                    "Single user id must be present",
+                    user.getId() > 0);
 
-                RestUtils.GetSingleUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GetSingleUserTest.pass(
+                    "GET Single User Successful");
 
-                RestUtils.GetSingleUserTest.info(
-                        "Name : "
-                                + user.getName()
-                                .getFirstname());
+            RestUtils.GetSingleUserTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GetSingleUserTest.info(
-                        "Email : "
-                                + user.getEmail());
+            RestUtils.GetSingleUserTest.info(
+                    "Name : "
+                            + user.getName()
+                            .getFirstname());
 
-                RestUtils.GetSingleUserTest.info(
-                        "Username : "
-                                + user.getUsername());
+            RestUtils.GetSingleUserTest.info(
+                    "Email : "
+                            + user.getEmail());
 
-                RestUtils.GetSingleUserTest.info(
-                        "Phone : "
-                                + user.getPhone());
+            RestUtils.GetSingleUserTest.info(
+                    "Username : "
+                            + user.getUsername());
 
-                RestUtils.GetSingleUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetSingleUserTest.info(
+                    "Phone : "
+                            + user.getPhone());
 
-                RestUtils.GetSingleUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetSingleUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-            } else {
+            RestUtils.GetSingleUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.GetSingleUserTest.fail(
-                        "GET Single User Failed : "
-                                + response.getStatusCode());
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.GetSingleUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetSingleUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -184,47 +201,57 @@ public class UserManagementAPITestingStepDef {
                             endpoint,
                             requestBody);
 
-            if (response.getStatusCode() == 200
-                    || response.getStatusCode() == 201) {
+            assertTrue(
+                    "POST Create User must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 200
+                            || response.getStatusCode() == 201);
 
-                PostCreateUser user =
-                        response.getBody()
-                                .as(PostCreateUser.class);
+            PostCreateUser user =
+                    response.getBody()
+                            .as(PostCreateUser.class);
 
-                RestUtils.PostUserTest.pass(
-                        "POST Create User Successful");
+            assertTrue(
+                    "Created user must return a positive id but was "
+                            + user.getId(),
+                    user.getId() > 0);
 
-                RestUtils.PostUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.PostUserTest.pass(
+                    "POST Create User Successful");
 
-                RestUtils.PostUserTest.info(
-                        "User ID : " + user.getId());
+            RestUtils.PostUserTest.info(
+                    "Endpoint : " + endpoint);
+
+            RestUtils.PostUserTest.info(
+                    "User ID : " + user.getId());
 
 
-                RestUtils.PostUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PostUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PostUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PostUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.PostUserTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PostUserTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PostUserTest.fail(
-                        "POST Create User Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PostUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PostUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -258,46 +285,52 @@ public class UserManagementAPITestingStepDef {
                             endpoint,
                             updated);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "PUT Update User must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.PutUserTest.pass(
-                        "PUT Update Successful");
+            RestUtils.PutUserTest.pass(
+                    "PUT Update Successful");
 
-                RestUtils.PutUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.PutUserTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.PutUserTest.info(
-                        "Updated Username : "
-                                + req.getUsername());
+            RestUtils.PutUserTest.info(
+                    "Updated Username : "
+                            + req.getUsername());
 
-                RestUtils.PutUserTest.info(
-                        "Updated Email : "
-                                + req.getEmail());
+            RestUtils.PutUserTest.info(
+                    "Updated Email : "
+                            + req.getEmail());
 
-                RestUtils.PutUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PutUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PutUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PutUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.PutUserTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PutUserTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PutUserTest.fail(
-                        "PUT Update Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PutUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PutUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -331,42 +364,48 @@ public class UserManagementAPITestingStepDef {
                             endpoint,
                             updated);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "PATCH Update User must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                RestUtils.PatchUserTest.pass(
-                        "PATCH User Update Successful");
+            RestUtils.PatchUserTest.pass(
+                    "PATCH User Update Successful");
 
-                RestUtils.PatchUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.PatchUserTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.PatchUserTest.info(
-                        "Updated Email : "
-                                + patchReq.getEmail());
+            RestUtils.PatchUserTest.info(
+                    "Updated Email : "
+                            + patchReq.getEmail());
 
-                RestUtils.PatchUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PatchUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PatchUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PatchUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.PatchUserTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PatchUserTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.PatchUserTest.fail(
-                        "PATCH Update Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.PatchUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PatchUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -380,39 +419,44 @@ public class UserManagementAPITestingStepDef {
             Response response =
                     RestUtils.deleteUser(endpoint);
 
-            if (response.getStatusCode() == 200
-                    || response.getStatusCode() == 204) {
+            assertTrue(
+                    "DELETE User must return HTTP 200 or 204 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 200
+                            || response.getStatusCode() == 204);
 
-                RestUtils.DeleteUserTest.pass(
-                        "DELETE User Successful");
+            RestUtils.DeleteUserTest.pass(
+                    "DELETE User Successful");
 
-                RestUtils.DeleteUserTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.DeleteUserTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.DeleteUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.DeleteUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.DeleteUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.DeleteUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.DeleteUserTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.DeleteUserTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.DeleteUserTest.fail(
-                        "DELETE Failed : "
-                                + response.getStatusCode());
-            }
+            RestUtils.DeleteUserTest.fail(
+                    "Validation Failed : " + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.DeleteUserTest.fail(
                     "Error : " + e);
+
+            throw new RuntimeException(e);
         }
     }
 }

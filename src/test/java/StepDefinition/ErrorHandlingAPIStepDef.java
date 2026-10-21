@@ -12,6 +12,8 @@ import io.restassured.response.Response;
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
 
+import static org.junit.Assert.assertTrue;
+
 public class ErrorHandlingAPIStepDef {
 
     private final ObjectMapper mapper =
@@ -28,46 +30,49 @@ public class ErrorHandlingAPIStepDef {
                     RestUtils.getJsonPlaceholder(
                             endpoint);
 
-            if (response.getStatusCode() == 404) {
+            assertTrue(
+                    "Non-existent user request must return HTTP 404 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 404);
 
-                RestUtils.InvalidUserTest.pass(
-                        "Non Existent User Validation Successful");
+            RestUtils.InvalidUserTest.pass(
+                    "Non Existent User Validation Successful");
 
-                RestUtils.InvalidUserTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            RestUtils.InvalidUserTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.InvalidUserTest.info(
-                        "Expected Status Code : 404");
+            RestUtils.InvalidUserTest.info(
+                    "Expected Status Code : 404");
 
-                RestUtils.InvalidUserTest.info(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidUserTest.info(
+                    "Actual Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidUserTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.InvalidUserTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidUserTest.fail(
-                        "Expected Status Code : 404");
+            RestUtils.InvalidUserTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.InvalidUserTest.fail(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidUserTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -82,46 +87,49 @@ public class ErrorHandlingAPIStepDef {
                     RestUtils.getJsonPlaceholder(
                             endpoint);
 
-            if (response.getStatusCode() == 404) {
+            assertTrue(
+                    "Invalid endpoint request must return HTTP 404 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 404);
 
-                RestUtils.InvalidEndpointTest.pass(
-                        "Invalid Endpoint Validation Successful");
+            RestUtils.InvalidEndpointTest.pass(
+                    "Invalid Endpoint Validation Successful");
 
-                RestUtils.InvalidEndpointTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            RestUtils.InvalidEndpointTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.InvalidEndpointTest.info(
-                        "Expected Status Code : 404");
+            RestUtils.InvalidEndpointTest.info(
+                    "Expected Status Code : 404");
 
-                RestUtils.InvalidEndpointTest.info(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidEndpointTest.info(
+                    "Actual Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidEndpointTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidEndpointTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidEndpointTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.InvalidEndpointTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidEndpointTest.fail(
-                        "Expected Status Code : 404");
+            RestUtils.InvalidEndpointTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.InvalidEndpointTest.fail(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidEndpointTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -153,57 +161,60 @@ public class ErrorHandlingAPIStepDef {
                             endpoint,
                             updatedRequest);
 
-            if (response.getStatusCode() == 201
-                    || response.getStatusCode() == 200) {
+            assertTrue(
+                    "POST with invalid payload must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 201
+                            || response.getStatusCode() == 200);
 
-                InvalidPayloadResponsePayloads payload =
-                        response.getBody()
-                                .as(
-                                        InvalidPayloadResponsePayloads.class);
+            InvalidPayloadResponsePayloads payload =
+                    response.getBody()
+                            .as(
+                                    InvalidPayloadResponsePayloads.class);
 
-                RestUtils.InvalidPayloadTest.pass(
-                        "Invalid Payload Scenario Executed Successfully");
+            RestUtils.InvalidPayloadTest.pass(
+                    "Invalid Payload Scenario Executed Successfully");
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Name : "
-                                + payload.getName());
+            RestUtils.InvalidPayloadTest.info(
+                    "Name : "
+                            + payload.getName());
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Email : "
-                                + payload.getEmail());
+            RestUtils.InvalidPayloadTest.info(
+                    "Email : "
+                            + payload.getEmail());
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Generated Id : "
-                                + payload.getId());
+            RestUtils.InvalidPayloadTest.info(
+                    "Generated Id : "
+                            + payload.getId());
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.InvalidPayloadTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.InvalidPayloadTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.InvalidPayloadTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.InvalidPayloadTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-            } else {
+        } catch (AssertionError e) {
 
-                RestUtils.InvalidPayloadTest.fail(
-                        "Expected Status Code : 201");
+            RestUtils.InvalidPayloadTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                RestUtils.InvalidPayloadTest.fail(
-                        "Actual Status Code : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.InvalidPayloadTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 }

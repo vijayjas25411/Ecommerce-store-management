@@ -12,6 +12,9 @@ import io.restassured.response.Response;
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 public class JSONPlaceholderAPIStepDef {
 
     private final ObjectMapper mapper =
@@ -28,67 +31,79 @@ public class JSONPlaceholderAPIStepDef {
                     RestUtils.getAllUsersJson(
                             endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET All JSONPlaceholder Users must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetAllUsersResponsePayloads[] users =
-                        response.getBody()
-                                .as(GetAllUsersResponsePayloads[].class);
+            GetAllUsersResponsePayloads[] users =
+                    response.getBody()
+                            .as(GetAllUsersResponsePayloads[].class);
 
-                RestUtils.GetAllUsersJsonTest.pass(
-                        "GET All Users Successful");
+            assertTrue(
+                    "GET All JSONPlaceholder Users must return users but returned "
+                            + users.length,
+                    users.length > 0);
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Endpoint : " + endpoint);
+            RestUtils.GetAllUsersJsonTest.pass(
+                    "GET All Users Successful");
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Name : "
-                                + users[0].getName());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Endpoint : " + endpoint);
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Username : "
-                                + users[0].getUsername());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Name : "
+                            + users[0].getName());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Email : "
-                                + users[0].getEmail());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Username : "
+                            + users[0].getUsername());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "City : "
-                                + users[0]
-                                .getAddress()
-                                .getCity());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Email : "
+                            + users[0].getEmail());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Company : "
-                                + users[0]
-                                .getCompany()
-                                .getName());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "City : "
+                            + users[0]
+                            .getAddress()
+                            .getCity());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Company : "
+                            + users[0]
+                            .getCompany()
+                            .getName());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.GetAllUsersJsonTest.info(
-                        "Total Users : "
-                                + users.length);
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-            } else {
+            RestUtils.GetAllUsersJsonTest.info(
+                    "Total Users : "
+                            + users.length);
 
-                RestUtils.GetAllUsersJsonTest.fail(
-                        "GET All Users Failed : "
-                                + response.getStatusCode());
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.GetAllUsersJsonTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetAllUsersJsonTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -103,57 +118,70 @@ public class JSONPlaceholderAPIStepDef {
                     RestUtils.getSingleUserJson(
                             endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET Single JSONPlaceholder User must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetAllUsersResponsePayloads user =
-                        response.getBody()
-                                .as(GetAllUsersResponsePayloads.class);
+            GetAllUsersResponsePayloads user =
+                    response.getBody()
+                            .as(GetAllUsersResponsePayloads.class);
 
-                RestUtils.GetSingleUserJsonTest.pass(
-                        "GET Single User Successful");
+            assertEquals(
+                    "Single JSONPlaceholder user id must be 3 but was "
+                            + user.getId(),
+                    3,
+                    user.getId());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "ID : "
-                                + user.getId());
+            RestUtils.GetSingleUserJsonTest.pass(
+                    "GET Single User Successful");
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Name : "
-                                + user.getName());
+            RestUtils.GetSingleUserJsonTest.info(
+                    "ID : "
+                            + user.getId());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Username : "
-                                + user.getUsername());
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Name : "
+                            + user.getName());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Email : "
-                                + user.getEmail());
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Username : "
+                            + user.getUsername());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Company : "
-                                + user.getCompany()
-                                .getName());
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Email : "
+                            + user.getEmail());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Company : "
+                            + user.getCompany()
+                            .getName());
 
-                RestUtils.GetSingleUserJsonTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-            } else {
+            RestUtils.GetSingleUserJsonTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                RestUtils.GetSingleUserJsonTest.fail(
-                        "GET Single User Failed : "
-                                + response.getStatusCode());
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.GetSingleUserJsonTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetSingleUserJsonTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -168,52 +196,77 @@ public class JSONPlaceholderAPIStepDef {
                     RestUtils.getPostsByUser(
                             endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET Posts By User must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetPostsByUserResponsePayloads[] posts =
-                        response.getBody()
-                                .as(GetPostsByUserResponsePayloads[].class);
+            GetPostsByUserResponsePayloads[] posts =
+                    response.getBody()
+                            .as(GetPostsByUserResponsePayloads[].class);
 
-                RestUtils.GetPostsByUserTest.pass(
-                        "GET Posts By User Successful");
+            assertTrue(
+                    "GET Posts By User must return posts but returned "
+                            + posts.length,
+                    posts.length > 0);
 
-                RestUtils.GetPostsByUserTest.info(
-                        "Post Count : "
-                                + posts.length);
+            boolean allBelongToUser = true;
 
-                RestUtils.GetPostsByUserTest.info(
-                        "User Id : "
-                                + posts[0].getUserId());
-
-                RestUtils.GetPostsByUserTest.info(
-                        "Post Id : "
-                                + posts[0].getId());
-
-                RestUtils.GetPostsByUserTest.info(
-                        "Title : "
-                                + posts[0].getTitle());
-
-                RestUtils.GetPostsByUserTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
-
-                RestUtils.GetPostsByUserTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
-
-            } else {
-
-                RestUtils.GetPostsByUserTest.fail(
-                        "GET Posts By User Failed : "
-                                + response.getStatusCode());
+            for (GetPostsByUserResponsePayloads post : posts) {
+                if (post.getUserId() != 3) {
+                    allBelongToUser = false;
+                    break;
+                }
             }
+
+            assertTrue(
+                    "All posts returned must belong to userId 3 but found a mismatch",
+                    allBelongToUser);
+
+            RestUtils.GetPostsByUserTest.pass(
+                    "GET Posts By User Successful");
+
+            RestUtils.GetPostsByUserTest.info(
+                    "Post Count : "
+                            + posts.length);
+
+            RestUtils.GetPostsByUserTest.info(
+                    "User Id : "
+                            + posts[0].getUserId());
+
+            RestUtils.GetPostsByUserTest.info(
+                    "Post Id : "
+                            + posts[0].getId());
+
+            RestUtils.GetPostsByUserTest.info(
+                    "Title : "
+                            + posts[0].getTitle());
+
+            RestUtils.GetPostsByUserTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
+
+            RestUtils.GetPostsByUserTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
+
+        } catch (AssertionError e) {
+
+            RestUtils.GetPostsByUserTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetPostsByUserTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -245,57 +298,68 @@ public class JSONPlaceholderAPIStepDef {
                             endpoint,
                             updatedRequest);
 
-            if (response.getStatusCode() == 201
-                    || response.getStatusCode() == 200) {
+            assertTrue(
+                    "POST New Post must return HTTP 200 or 201 but got "
+                            + response.getStatusCode(),
+                    response.getStatusCode() == 201
+                            || response.getStatusCode() == 200);
 
-                PostNewPostResponsePayloads post =
-                        response.getBody()
-                                .as(PostNewPostResponsePayloads.class);
+            PostNewPostResponsePayloads post =
+                    response.getBody()
+                            .as(PostNewPostResponsePayloads.class);
 
-                RestUtils.CreatePostTest.pass(
-                        "POST New Post Successful");
+            assertTrue(
+                    "Created post must contain a non-empty title",
+                    post.getTitle() != null
+                            && !post.getTitle().trim().isEmpty());
 
-                RestUtils.CreatePostTest.info(
-                        "Title : "
-                                + post.getTitle());
+            RestUtils.CreatePostTest.pass(
+                    "POST New Post Successful");
 
-                RestUtils.CreatePostTest.info(
-                        "Body : "
-                                + post.getBody());
+            RestUtils.CreatePostTest.info(
+                    "Title : "
+                            + post.getTitle());
 
-                RestUtils.CreatePostTest.info(
-                        "User Id : "
-                                + post.getUserId());
+            RestUtils.CreatePostTest.info(
+                    "Body : "
+                            + post.getBody());
 
-                RestUtils.CreatePostTest.info(
-                        "Generated Id : "
-                                + post.getId());
+            RestUtils.CreatePostTest.info(
+                    "User Id : "
+                            + post.getUserId());
 
-                RestUtils.CreatePostTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.CreatePostTest.info(
+                    "Generated Id : "
+                            + post.getId());
 
-                RestUtils.CreatePostTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.CreatePostTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.CreatePostTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.CreatePostTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-            } else {
+            RestUtils.CreatePostTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                RestUtils.CreatePostTest.fail(
-                        "POST Failed : "
-                                + response.getStatusCode());
-            }
+        } catch (AssertionError e) {
+
+            RestUtils.CreatePostTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.CreatePostTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -310,52 +374,77 @@ public class JSONPlaceholderAPIStepDef {
                     RestUtils.getComments(
                             endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "GET Comments By Post Id must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetCommentsResponsePayloads[] comments =
-                        response.getBody()
-                                .as(GetCommentsResponsePayloads[].class);
+            GetCommentsResponsePayloads[] comments =
+                    response.getBody()
+                            .as(GetCommentsResponsePayloads[].class);
 
-                RestUtils.GetCommentsTest.pass(
-                        "GET Comments Successful");
+            assertTrue(
+                    "GET Comments must return comments but returned "
+                            + comments.length,
+                    comments.length > 0);
 
-                RestUtils.GetCommentsTest.info(
-                        "Comment Count : "
-                                + comments.length);
+            boolean allBelongToPost = true;
 
-                RestUtils.GetCommentsTest.info(
-                        "Post Id : "
-                                + comments[0].getPostId());
-
-                RestUtils.GetCommentsTest.info(
-                        "Email : "
-                                + comments[0].getEmail());
-
-                RestUtils.GetCommentsTest.info(
-                        "Comment Id : "
-                                + comments[0].getId());
-
-                RestUtils.GetCommentsTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
-
-                RestUtils.GetCommentsTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
-
-            } else {
-
-                RestUtils.GetCommentsTest.fail(
-                        "GET Comments Failed : "
-                                + response.getStatusCode());
+            for (GetCommentsResponsePayloads comment : comments) {
+                if (comment.getPostId() != 3) {
+                    allBelongToPost = false;
+                    break;
+                }
             }
+
+            assertTrue(
+                    "All comments returned must belong to postId 3 but found a mismatch",
+                    allBelongToPost);
+
+            RestUtils.GetCommentsTest.pass(
+                    "GET Comments Successful");
+
+            RestUtils.GetCommentsTest.info(
+                    "Comment Count : "
+                            + comments.length);
+
+            RestUtils.GetCommentsTest.info(
+                    "Post Id : "
+                            + comments[0].getPostId());
+
+            RestUtils.GetCommentsTest.info(
+                    "Email : "
+                            + comments[0].getEmail());
+
+            RestUtils.GetCommentsTest.info(
+                    "Comment Id : "
+                            + comments[0].getId());
+
+            RestUtils.GetCommentsTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
+
+            RestUtils.GetCommentsTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
+
+        } catch (AssertionError e) {
+
+            RestUtils.GetCommentsTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
+
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.GetCommentsTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
 
@@ -370,75 +459,73 @@ public class JSONPlaceholderAPIStepDef {
                     RestUtils.getPaginationData(
                             endpoint);
 
-            if (response.getStatusCode() == 200) {
+            assertEquals(
+                    "Pagination Test must return HTTP 200 but got "
+                            + response.getStatusCode(),
+                    200,
+                    response.getStatusCode());
 
-                GetPostsByUserResponsePayloads[] posts =
-                        response.getBody()
-                                .as(
-                                        GetPostsByUserResponsePayloads[].class);
+            GetPostsByUserResponsePayloads[] posts =
+                    response.getBody()
+                            .as(
+                                    GetPostsByUserResponsePayloads[].class);
 
-                RestUtils.PaginationTest.pass(
-                        "Pagination Successful");
+            assertEquals(
+                    "Pagination with _limit=10 must return exactly 10 records but returned "
+                            + posts.length,
+                    10,
+                    posts.length);
 
-                RestUtils.PaginationTest.info(
-                        "Endpoint : "
-                                + endpoint);
+            RestUtils.PaginationTest.pass(
+                    "Pagination Successful");
 
-                RestUtils.PaginationTest.info(
-                        "Records Returned : "
-                                + posts.length);
+            RestUtils.PaginationTest.info(
+                    "Endpoint : "
+                            + endpoint);
 
-                RestUtils.PaginationTest.info(
-                        "First Post Id : "
-                                + posts[0].getId());
+            RestUtils.PaginationTest.info(
+                    "Records Returned : "
+                            + posts.length);
 
-                RestUtils.PaginationTest.info(
-                        "First Title : "
-                                + posts[0].getTitle());
+            RestUtils.PaginationTest.info(
+                    "First Post Id : "
+                            + posts[0].getId());
 
-                RestUtils.PaginationTest.info(
-                        "Status Code : "
-                                + response.getStatusCode());
+            RestUtils.PaginationTest.info(
+                    "First Title : "
+                            + posts[0].getTitle());
 
-                RestUtils.PaginationTest.info(
-                        "Response Time : "
-                                + response.time()
-                                + " ms");
+            RestUtils.PaginationTest.info(
+                    "Status Code : "
+                            + response.getStatusCode());
 
-                RestUtils.PaginationTest.info(
-                        "Response Body : "
-                                + response.asPrettyString());
+            RestUtils.PaginationTest.info(
+                    "Response Time : "
+                            + response.time()
+                            + " ms");
 
-                if (posts.length == 10) {
+            RestUtils.PaginationTest.info(
+                    "Response Body : "
+                            + response.asPrettyString());
 
-                    RestUtils.PaginationTest.pass(
-                            "Pagination Validation Passed");
+            RestUtils.PaginationTest.pass(
+                    "Pagination Validation Passed");
 
-                } else {
+        } catch (AssertionError e) {
 
-                    RestUtils.PaginationTest.fail(
-                            "Pagination Validation Failed");
+            RestUtils.PaginationTest.fail(
+                    "Validation Failed : "
+                            + e.getMessage());
 
-                    RestUtils.PaginationTest.fail(
-                            "Expected Count : 5");
-
-                    RestUtils.PaginationTest.fail(
-                            "Actual Count : "
-                                    + posts.length);
-                }
-
-            } else {
-
-                RestUtils.PaginationTest.fail(
-                        "Pagination Failed : "
-                                + response.getStatusCode());
-            }
+            throw e;
 
         } catch (Exception e) {
 
             RestUtils.PaginationTest.fail(
                     "Error : "
                             + e.toString());
+
+            throw new RuntimeException(e);
         }
     }
-    }
+}
