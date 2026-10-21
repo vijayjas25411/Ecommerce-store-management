@@ -1,0 +1,68 @@
+name: API Automation Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run API Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run API test suite
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: mvn -B -ntp clean test
+
+      - name: Upload Extent HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: extent-report
+          path: |
+            index.html
+            target/APIReport.html
+          if-no-files-found: warn
+
+      - name: Upload CSV reports (execution + AI analysis)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csv-reports
+          path: test-reports/*.csv
+          if-no-files-found: warn
+
+      - name: Upload surefire results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports
+          if-no-files-found: warn
+
+      - name: Publish test result summary
+        if: always()
+        run: |
+          echo "### API Test Execution Summary" >> $GITHUB_STEP_SUMMARY
+          if [ -f test-reports/TestExecutionResults.csv ]; then
+            awk -F, 'NR>1 {gsub(/"/,"",$11); s[$11]++} END {for (k in s) print k": "s[k]}' \
+              test-reports/TestExecutionResults.csv >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No CSV report found" >> $GITHUB_STEP_SUMMARY
+          fi
