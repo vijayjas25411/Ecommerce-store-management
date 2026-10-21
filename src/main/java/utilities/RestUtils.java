@@ -98,7 +98,7 @@ public class RestUtils {
 
     // Get ALL USERS
     public static Response getALL(String endpoint) {
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .when()
@@ -106,6 +106,10 @@ public class RestUtils {
                 .then()
                 .log().all()
                 .extract().response();
+
+        TestResultTracker.remember(response);
+
+        return response;
 
     }
 
@@ -113,7 +117,7 @@ public class RestUtils {
     // GET SINGLE USER
     public static Response getSingleUser(String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .when()
@@ -122,13 +126,17 @@ public class RestUtils {
                 .log().all()
                 .extract().response();
 
+        TestResultTracker.remember(response);
+
+        return response;
+
     }
 
     // Post Create User
 
     public static Response postCreateUser(String endpoint, String requestBody) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .header("Content-Type", "application/json")
@@ -140,12 +148,16 @@ public class RestUtils {
                 .log().all()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     //  Cart Management API
     public static Response postCreateCart(String endpoint, String requestBody) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .header("Content-Type", "application/json")
@@ -157,12 +169,16 @@ public class RestUtils {
                 .log().all()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
 
     public static Response putUpdateUser(String endpoint, String requestBody) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .header("Content-Type", "application/json")
@@ -174,11 +190,15 @@ public class RestUtils {
                 .log().all()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     public static Response PatchUpdateUser(String endpoint, String requestBody) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .header("Content-Type", "application/json")
@@ -190,10 +210,14 @@ public class RestUtils {
                 .log().all()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     public static Response deleteUser(String endpoint) {
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(BASE_URL)
                 .header("Content-Type", "application/json")
@@ -203,13 +227,17 @@ public class RestUtils {
                 .log().all()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
 
     public static Response postRequest(String endpoint,
                                        Object requestBody) {
 
-        return given()
+        Response response = given()
                 .contentType(ContentType.JSON)
                 .body(requestBody)
                 .when()
@@ -217,13 +245,17 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     //  J
     public static Response getAllUsersJson(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -231,12 +263,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
     //
     public static Response getSingleUserJson(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -244,11 +280,15 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
     public static Response getPostsByUser(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -256,12 +296,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
     public static Response postNewPost(
             String endpoint,
             String requestBody) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .header("Content-Type",
@@ -272,12 +316,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     public static Response getComments(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -285,12 +333,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     public static Response getPaginationData(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -298,12 +350,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
     public static Response getJsonPlaceholder(
             String endpoint) {
 
-        return given()
+        Response response = given()
                 .relaxedHTTPSValidation()
                 .baseUri(JSONPLACEHOLDER_BASE_URL)
                 .when()
@@ -311,10 +367,16 @@ public class RestUtils {
                 .then()
                 .extract()
                 .response();
+
+        TestResultTracker.remember(response);
+
+        return response;
     }
 
 
     public static void createReport() throws IOException, IOException {
+
+        CSVReportGenerator.prepareRun();
 
         final File CONF = new File("src/test/resources/spark-config.xml");
         ExtentSparkReporter Sparkreport = new ExtentSparkReporter("target/APIReport.html");
@@ -474,10 +536,11 @@ public class RestUtils {
     }
 
     public static void report() throws InterruptedException {
-        //report.endTest(logger);
 
 
         extent.flush();
+
+        CSVReportGenerator.flush();
     }
 
     @Before
