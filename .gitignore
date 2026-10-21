@@ -49,3 +49,7 @@ logs/
 
 # OS Files
 Thumbs.db
+
+# AI provider configuration (may contain API keys)
+ai.properties
+.env

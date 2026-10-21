@@ -9,6 +9,7 @@ import utilities.CSVReportGenerator;
 import utilities.ExecutionResult;
 import utilities.TestResultTracker;
 import utilities.TestCaseCatalogue;
+import utilities.ai.AIAnalyzer;
 
 import java.util.List;
 
@@ -110,6 +111,14 @@ public class CsvReportingHooks {
 
         CSVReportGenerator.recordStepResult(
                 result);
+
+        if (TestCaseCatalogue.STATUS_FAILED
+                .equals(result.getStatus())) {
+
+            AIAnalyzer.analyzeFailure(
+                    result,
+                    response);
+        }
     }
 
     private String buildFailureMessage(
