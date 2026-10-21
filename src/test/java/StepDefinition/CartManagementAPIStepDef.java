@@ -9,6 +9,7 @@ import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -116,6 +117,8 @@ public class CartManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.CreateCartTest.log(
                     Status.FAIL,
                     "Validation Failed : "
@@ -217,9 +220,11 @@ public class CartManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetAllCartTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 

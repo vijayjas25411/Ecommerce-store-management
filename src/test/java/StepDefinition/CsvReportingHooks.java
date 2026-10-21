@@ -126,6 +126,16 @@ public class CsvReportingHooks {
             Integer actualStatus,
             Long responseTime) {
 
+        String assertionMessage =
+                TestResultTracker.lastFailureMessage();
+
+        if (assertionMessage != null
+                && !assertionMessage.trim().isEmpty()) {
+
+            return assertionMessage
+                    + " (details : index.html)";
+        }
+
         if (actualStatus == null) {
 
             return "Step failed before HTTP request completed"

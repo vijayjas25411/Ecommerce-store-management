@@ -10,6 +10,7 @@ import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -80,6 +81,8 @@ public class AuthenticationManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GenerateTokenTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -138,6 +141,8 @@ public class AuthenticationManagementAPIStepDef {
                             + response.asString());
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.InvalidUsernameTest.fail(
                     "Validation Failed : " + e.getMessage());
@@ -198,6 +203,8 @@ public class AuthenticationManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.InvalidPasswordTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -256,6 +263,8 @@ public class AuthenticationManagementAPIStepDef {
                             + response.asString());
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.InvalidCredentialTest.fail(
                     "Validation Failed : " + e.getMessage());

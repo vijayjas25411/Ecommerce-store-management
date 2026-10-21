@@ -8,6 +8,7 @@ import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import java.util.List;
 
@@ -106,9 +107,11 @@ public class PerformanceTestingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.UsersResponseTimeTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -214,9 +217,11 @@ public class PerformanceTestingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PostsResponseTimeTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -329,9 +334,11 @@ public class PerformanceTestingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.ResponseSizeValidationTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 

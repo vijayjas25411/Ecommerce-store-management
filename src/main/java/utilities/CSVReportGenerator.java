@@ -14,7 +14,7 @@ import java.util.Map;
 
 public class CSVReportGenerator {
 
-    public static final String CSV_FILE = "target/TestExecutionResults.csv";
+    public static final String CSV_FILE = "test-reports/TestExecutionResults.csv";
 
     static final String CSV_HEADER =
             "RunId,TestCaseId,ModuleName,Scenario,Description,HttpMethod,Endpoint,"

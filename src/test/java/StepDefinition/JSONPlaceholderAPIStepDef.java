@@ -11,6 +11,7 @@ import io.restassured.response.Response;
 
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -91,9 +92,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetAllUsersJsonTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -169,9 +172,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetSingleUserJsonTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -254,9 +259,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetPostsByUserTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -347,9 +354,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.CreatePostTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -432,9 +441,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetCommentsTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -513,9 +524,11 @@ public class JSONPlaceholderAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PaginationTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 

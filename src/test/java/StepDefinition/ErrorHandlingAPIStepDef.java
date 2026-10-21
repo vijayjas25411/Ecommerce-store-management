@@ -11,6 +11,7 @@ import io.restassured.response.Response;
 
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertTrue;
 
@@ -60,9 +61,11 @@ public class ErrorHandlingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.InvalidUserTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -117,9 +120,11 @@ public class ErrorHandlingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.InvalidEndpointTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 
@@ -202,9 +207,11 @@ public class ErrorHandlingAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.InvalidPayloadTest.fail(
                     "Validation Failed : "
-                            + e.getMessage());
+                    + e.getMessage());
 
             throw e;
 

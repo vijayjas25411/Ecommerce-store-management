@@ -10,7 +10,7 @@ import java.nio.file.StandardOpenOption;
 
 public class AIAnalysisCsvGenerator {
 
-    public static final String CSV_FILE = "target/AIFailureAnalysis.csv";
+    public static final String CSV_FILE = "test-reports/AIFailureAnalysis.csv";
 
     static final String CSV_HEADER =
             "RunId,TestCaseId,ModuleName,Description,HttpMethod,Endpoint,"

@@ -15,6 +15,7 @@ import io.restassured.response.Response;
 
 import utilities.FileReadersUtils;
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -96,6 +97,8 @@ public class UserManagementAPITestingStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetUserTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -167,6 +170,8 @@ public class UserManagementAPITestingStepDef {
                             + " ms");
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.GetSingleUserTest.fail(
                     "Validation Failed : " + e.getMessage());
@@ -240,6 +245,8 @@ public class UserManagementAPITestingStepDef {
                             + response.asPrettyString());
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.PostUserTest.fail(
                     "Validation Failed : " + e.getMessage());
@@ -320,6 +327,8 @@ public class UserManagementAPITestingStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PutUserTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -395,6 +404,8 @@ public class UserManagementAPITestingStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PatchUserTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -445,6 +456,8 @@ public class UserManagementAPITestingStepDef {
                             + response.asPrettyString());
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.DeleteUserTest.fail(
                     "Validation Failed : " + e.getMessage());

@@ -16,6 +16,9 @@ public class TestResultTracker {
     private static final ThreadLocal<Response> LAST_RESPONSE =
             new ThreadLocal<>();
 
+    private static final ThreadLocal<String> LAST_FAILURE_MESSAGE =
+            new ThreadLocal<>();
+
     private static volatile String runId = "";
 
     public TestResultTracker() {
@@ -31,9 +34,21 @@ public class TestResultTracker {
         return LAST_RESPONSE.get();
     }
 
+    public static void rememberFailure(String message) {
+
+        LAST_FAILURE_MESSAGE.set(message);
+    }
+
+    public static String lastFailureMessage() {
+
+        return LAST_FAILURE_MESSAGE.get();
+    }
+
     public static void clearThreadData() {
 
         LAST_RESPONSE.remove();
+
+        LAST_FAILURE_MESSAGE.remove();
     }
 
     public static void newRun() {

@@ -6,6 +6,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 import utilities.RestUtils;
+import utilities.TestResultTracker;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
@@ -82,6 +83,8 @@ public class ProductManagementAPIStepDef {
                     "Product Count Validation Passed");
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.GetProductTest.log(
                     Status.FAIL,
@@ -192,6 +195,8 @@ public class ProductManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.GetCategoryProductTest.log(
                     Status.FAIL,
                     "Validation Failed : " + e.getMessage());
@@ -272,6 +277,8 @@ public class ProductManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PostProductTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -345,6 +352,8 @@ public class ProductManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PutProductTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -409,6 +418,8 @@ public class ProductManagementAPIStepDef {
 
         } catch (AssertionError e) {
 
+            TestResultTracker.rememberFailure(e.getMessage());
+
             RestUtils.PatchProductTest.fail(
                     "Validation Failed : " + e.getMessage());
 
@@ -460,6 +471,8 @@ public class ProductManagementAPIStepDef {
                             + response.asPrettyString());
 
         } catch (AssertionError e) {
+
+            TestResultTracker.rememberFailure(e.getMessage());
 
             RestUtils.DeleteProductTest.fail(
                     "Validation Failed : " + e.getMessage());
