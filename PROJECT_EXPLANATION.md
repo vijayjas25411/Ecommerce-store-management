@@ -1,8 +1,8 @@
-# SBIB API Automation Framework — Project Documentation
+# AI Enhanced API Automation Testing Framework — Project Documentation
 
 ## Project Overview
 
-A **BDD-style REST API automation framework** (Maven artifact `SBIB_Api_Automation`) for the e-commerce store backend surface of [FakeStore API](https://fakestoreapi.com) and [JSONPlaceholder](https://jsonplaceholder.typicode.com). It executes **30 test cases across 7 modules** and produces three deliverables per run:
+A **BDD-style REST API automation framework** (Maven artifact `AI_Enhanced_API_Automation`) for the e-commerce store backend surface of [FakeStore API](https://fakestoreapi.com) and [JSONPlaceholder](https://jsonplaceholder.typicode.com). It executes **30 test cases across 7 modules** and produces three deliverables per run:
 
 1. **Extent HTML report** (`index.html`, `target/APIReport.html`)
 2. **Automatic CSV execution history** (`test-reports/TestExecutionResults.csv`)

@@ -35,8 +35,8 @@ public class TestRunner {
     public static void intiReport() throws Exception {
 
         Sparkreport.config().setTheme(Theme.DARK);
-        Sparkreport.config().setDocumentTitle("SBIB Automation Report");
-        Sparkreport.config().setReportName("SBIB Automation Report");
+        Sparkreport.config().setDocumentTitle("AI Enhanced API Automation Report");
+        Sparkreport.config().setReportName("AI Enhanced API Automation Report");
 
         extent.attachReporter(Sparkreport);
 

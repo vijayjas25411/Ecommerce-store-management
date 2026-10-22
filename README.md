@@ -1,4 +1,4 @@
-# SBIB API Automation Framework
+# AI Enhanced API Automation Testing Framework
 
 BDD-style REST API automation framework (Java 21 + Maven + Cucumber + REST Assured) covering the complete e-commerce store backend surface of [FakeStore API](https://fakestoreapi.com) plus [JSONPlaceholder](https://jsonplaceholder.typicode.com), with automatic CSV reporting, AI-powered failure analysis (Groq), Extent HTML reports, and a Power BI-ready dataset.
 
