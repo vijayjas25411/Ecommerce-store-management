@@ -1,0 +1,14 @@
+# AI Failure Analysis configuration (copy to ai.properties and fill in)
+# The API key should ideally be provided via the GROQ_API_KEY environment
+# variable instead of this file. This file is git-ignored and must never
+# be committed.
+
+# enabled=false to disable AI analysis entirely
+enabled=true
+
+# Only set apiKey here if the GROQ_API_KEY env variable is not available.
+# Get a free key at https://console.groq.com
+apiKey=
+# OpenAI-compatible endpoint (Groq default shown)
+baseUrl=https://api.groq.com/openai/v1
+model=openai/gpt-oss-20b
