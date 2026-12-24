@@ -1,0 +1,61 @@
+RunId,TestCaseId,ModuleName,Scenario,Description,HttpMethod,Endpoint,ExpectedStatusCode,ActualStatusCode,ResponseTimeMs,Status,ErrorMessage,Timestamp
+RUN-20261218_222230,TC-001,User Management,Verify complete user lifecycle using API,Retrieve All Users,GET,/users,200,200,2141,PASSED,,2026-12-18 22:22:56
+RUN-20261218_222230,TC-002,User Management,Verify complete user lifecycle using API,Retrieve User By ID,GET,/users/1,200,200,707,PASSED,,2026-12-18 22:22:57
+RUN-20261218_222230,TC-003,User Management,Verify complete user lifecycle using API,Create New User,POST,/users,200|201,201,1120,PASSED,,2026-12-18 22:22:58
+RUN-20261218_222230,TC-004,User Management,Verify complete user lifecycle using API,Update User,PUT,/users/1,200,200,1118,PASSED,,2026-12-18 22:22:59
+RUN-20261218_222230,TC-005,User Management,Verify complete user lifecycle using API,Partial User Update,PATCH,/users/1,200,200,493,PASSED,,2026-12-18 22:23:00
+RUN-20261218_222230,TC-006,User Management,Verify complete user lifecycle using API,Delete User,DELETE,/users/1,200|204,200,827,PASSED,,2026-12-18 22:23:00
+RUN-20261218_222230,TC-007,Product Management,Verify Product CRUD APIs,Retrieve All Products,GET,/products,200,200,2451,PASSED,,2026-12-18 22:22:51
+RUN-20261218_222230,TC-008,Product Management,Verify Product CRUD APIs,Retrieve Products By Category,GET,/products/category/jewelery,200,200,818,PASSED,,2026-12-18 22:22:51
+RUN-20261218_222230,TC-009,Product Management,Verify Product CRUD APIs,Create New Product,POST,/products,200|201,201,619,PASSED,,2026-12-18 22:22:52
+RUN-20261218_222230,TC-010,Product Management,Verify Product CRUD APIs,Update Existing Product,PUT,/products/1,200,200,931,PASSED,,2026-12-18 22:22:53
+RUN-20261218_222230,TC-011,Product Management,Verify Product CRUD APIs,Partial Product Update,PATCH,/products/1,200,200,463,PASSED,,2026-12-18 22:22:54
+RUN-20261218_222230,TC-012,Product Management,Verify Product CRUD APIs,Delete Product,DELETE,/products/1,200,200,529,PASSED,,2026-12-18 22:22:54
+RUN-20261218_222230,TC-013,Cart Management,Verify cart management API operations,Create New Cart,POST,/carts,200|201,201,1514,PASSED,,2026-12-18 22:22:41
+RUN-20261218_222230,TC-014,Cart Management,Verify cart management API operations,Retrieve All Carts,GET,/carts,200,200,606,PASSED,,2026-12-18 22:22:42
+RUN-20261218_222230,TC-015,Authentication,Verify authentication API functionality,Generate Authentication Token,POST,/auth/login,200|201,201,1110,PASSED,,2026-12-18 22:22:32
+RUN-20261218_222230,TC-016,Authentication,Verify authentication API functionality,Invalid Username Login,POST,/auth/login,401,401,2046,PASSED,,2026-12-18 22:22:34
+RUN-20261218_222230,TC-017,Authentication,Verify authentication API functionality,Invalid Password Login,POST,/auth/login,401,401,4434,PASSED,,2026-12-18 22:22:38
+RUN-20261218_222230,TC-018,Authentication,Verify authentication API functionality,Invalid Username And Password Login,POST,/auth/login,401,401,1221,PASSED,,2026-12-18 22:22:40
+RUN-20261218_222230,TC-019,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET All Users,GET,/users,200,200,396,PASSED,,2026-12-18 22:22:44
+RUN-20261218_222230,TC-020,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Single User,GET,/users/3,200,200,279,PASSED,,2026-12-18 22:22:44
+RUN-20261218_222230,TC-021,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Posts By User,GET,/posts?userId=3,200,200,1459,PASSED,,2026-12-18 22:22:45
+RUN-20261218_222230,TC-022,JSONPlaceholder,Verify JSONPlaceholder API functionality,POST New Post,POST,/posts,200|201,201,685,PASSED,,2026-12-18 22:22:46
+RUN-20261218_222230,TC-023,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Comments By Post Id,GET,/comments?postId=3,200,200,712,PASSED,,2026-12-18 22:22:47
+RUN-20261218_222230,TC-024,JSONPlaceholder,Verify JSONPlaceholder API functionality,Pagination Test,GET,/posts?_page=1&_limit=10,200,200,347,PASSED,,2026-12-18 22:22:47
+RUN-20261218_222230,TC-025,Error Handling,Verify API Error Handling,Non Existent User,GET,/users/999,404,404,282,PASSED,,2026-12-18 22:22:42
+RUN-20261218_222230,TC-026,Error Handling,Verify API Error Handling,Invalid Endpoint,GET,/invalidEndpoint,404,404,309,PASSED,,2026-12-18 22:22:42
+RUN-20261218_222230,TC-027,Error Handling,Verify API Error Handling,Invalid Payload,POST,/users,200|201,201,594,PASSED,,2026-12-18 22:22:43
+RUN-20261218_222230,TC-028,Performance Testing,Verify API Performance Testing,Users Response Time Validation,GET,/users,200,200,276,PASSED,,2026-12-18 22:22:47
+RUN-20261218_222230,TC-029,Performance Testing,Verify API Performance Testing,Posts Response Time Validation,GET,/posts,200,200,349,PASSED,,2026-12-18 22:22:48
+RUN-20261218_222230,TC-030,Performance Testing,Verify API Performance Testing,Response Size And Performance Validation,GET,/posts,200,200,265,PASSED,,2026-12-18 22:22:48
+RUN-20261218_222436,TC-001,User Management,Verify complete user lifecycle using API,Retrieve All Users,GET,/users,200,200,791,PASSED,,2026-12-18 22:25:01
+RUN-20261218_222436,TC-002,User Management,Verify complete user lifecycle using API,Retrieve User By ID,GET,/users/1,200,200,1627,PASSED,,2026-12-18 22:25:03
+RUN-20261218_222436,TC-003,User Management,Verify complete user lifecycle using API,Create New User,POST,/users,200|201,201,709,PASSED,,2026-12-18 22:25:04
+RUN-20261218_222436,TC-004,User Management,Verify complete user lifecycle using API,Update User,PUT,/users/1,200,200,1953,PASSED,,2026-12-18 22:25:06
+RUN-20261218_222436,TC-005,User Management,Verify complete user lifecycle using API,Partial User Update,PATCH,/users/1,200,200,1718,PASSED,,2026-12-18 22:25:07
+RUN-20261218_222436,TC-006,User Management,Verify complete user lifecycle using API,Delete User,DELETE,/users/1,200|204,200,2145,PASSED,,2026-12-18 22:25:09
+RUN-20261218_222436,TC-007,Product Management,Verify Product CRUD APIs,Retrieve All Products,GET,/products,200,200,837,PASSED,,2026-12-18 22:24:55
+RUN-20261218_222436,TC-008,Product Management,Verify Product CRUD APIs,Retrieve Products By Category,GET,/products/category/jewelery,200,200,1092,PASSED,,2026-12-18 22:24:56
+RUN-20261218_222436,TC-009,Product Management,Verify Product CRUD APIs,Create New Product,POST,/products,200|201,201,1118,PASSED,,2026-12-18 22:24:57
+RUN-20261218_222436,TC-010,Product Management,Verify Product CRUD APIs,Update Existing Product,PUT,/products/1,200,200,1940,PASSED,,2026-12-18 22:24:59
+RUN-20261218_222436,TC-011,Product Management,Verify Product CRUD APIs,Partial Product Update,PATCH,/products/1,200,200,543,PASSED,,2026-12-18 22:25:00
+RUN-20261218_222436,TC-012,Product Management,Verify Product CRUD APIs,Delete Product,DELETE,/products/1,200,200,588,PASSED,,2026-12-18 22:25:00
+RUN-20261218_222436,TC-013,Cart Management,Verify cart management API operations,Create New Cart,POST,/carts,200|201,201,1526,PASSED,,2026-12-18 22:24:44
+RUN-20261218_222436,TC-014,Cart Management,Verify cart management API operations,Retrieve All Carts,GET,/carts,200,200,712,PASSED,,2026-12-18 22:24:45
+RUN-20261218_222436,TC-015,Authentication,Verify authentication API functionality,Generate Authentication Token,POST,/auth/login,200|201,201,2281,PASSED,,2026-12-18 22:24:39
+RUN-20261218_222436,TC-016,Authentication,Verify authentication API functionality,Invalid Username Login,POST,/auth/login,401,401,741,PASSED,,2026-12-18 22:24:40
+RUN-20261218_222436,TC-017,Authentication,Verify authentication API functionality,Invalid Password Login,POST,/auth/login,401,401,698,PASSED,,2026-12-18 22:24:41
+RUN-20261218_222436,TC-018,Authentication,Verify authentication API functionality,Invalid Username And Password Login,POST,/auth/login,401,401,1769,PASSED,,2026-12-18 22:24:42
+RUN-20261218_222436,TC-019,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET All Users,GET,/users,200,200,1070,PASSED,,2026-12-18 22:24:47
+RUN-20261218_222436,TC-020,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Single User,GET,/users/3,200,200,424,PASSED,,2026-12-18 22:24:48
+RUN-20261218_222436,TC-021,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Posts By User,GET,/posts?userId=3,200,200,1823,PASSED,,2026-12-18 22:24:49
+RUN-20261218_222436,TC-022,JSONPlaceholder,Verify JSONPlaceholder API functionality,POST New Post,POST,/posts,200|201,201,805,PASSED,,2026-12-18 22:24:50
+RUN-20261218_222436,TC-023,JSONPlaceholder,Verify JSONPlaceholder API functionality,GET Comments By Post Id,GET,/comments?postId=3,200,200,813,PASSED,,2026-12-18 22:24:51
+RUN-20261218_222436,TC-024,JSONPlaceholder,Verify JSONPlaceholder API functionality,Pagination Test,GET,/posts?_page=1&_limit=10,200,200,814,PASSED,,2026-12-18 22:24:52
+RUN-20261218_222436,TC-025,Error Handling,Verify API Error Handling,Non Existent User,GET,/users/999,404,404,390,PASSED,,2026-12-18 22:24:45
+RUN-20261218_222436,TC-026,Error Handling,Verify API Error Handling,Invalid Endpoint,GET,/invalidEndpoint,404,404,305,PASSED,,2026-12-18 22:24:45
+RUN-20261218_222436,TC-027,Error Handling,Verify API Error Handling,Invalid Payload,POST,/users,200|201,201,753,PASSED,,2026-12-18 22:24:46
+RUN-20261218_222436,TC-028,Performance Testing,Verify API Performance Testing,Users Response Time Validation,GET,/users,200,200,810,FAILED,Users API response time must be under 500 ms but was 810 ms (details : index.html),2026-12-18 22:24:53
+RUN-20261218_222436,TC-029,Performance Testing,Verify API Performance Testing,Posts Response Time Validation,GET,/posts,200,,,SKIPPED,,2026-12-18 22:25:10
+RUN-20261218_222436,TC-030,Performance Testing,Verify API Performance Testing,Response Size And Performance Validation,GET,/posts,200,,,SKIPPED,,2026-12-18 22:25:10

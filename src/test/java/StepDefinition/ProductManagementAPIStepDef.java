@@ -28,7 +28,8 @@ public class ProductManagementAPIStepDef {
                     "GET All Products must return HTTP 200 but got "
                             + response.getStatusCode(),
                     200,
-                    response.getStatusCode());
+                    response.getStatusCode()
+                    );
 
             Root[] products =
                     response.getBody()
