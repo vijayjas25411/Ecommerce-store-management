@@ -22,7 +22,7 @@ public class PerformanceTestingAPIStepDef {
     @Given("TestCase {int}: Verify users API response time using endpoint {string}")
     public void test_case_verify_users_api_response_time_using_endpoint(
             Integer testCase,
-            String endpoint) {n 
+            String endpoint) {
 
         try {
 
